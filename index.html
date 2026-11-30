@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5F1EA">
+    <meta name="description" content="Своя траектория — пространство для саморазвития: направления роста, первые шаги и практики, которые помогают найти свой путь в удобном темпе.">
+    <title>Своя траектория — твой путь начинается с интереса</title>
+
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
+
+    <style>
+        /* ===================== БАЗОВЫЕ НАСТРОЙКИ ===================== */
+
+        :root {
+            --bg: #F5F1EA;
+            --bg-soft: #EFE9DF;
+            --white: #FFFFFF;
+            --lavender: #C9B8E8;
+            --blue: #748BCB;
+            --blue-deep: #5C72B4;
+            --blue-ink: #465C9E;
+            --pistachio: #D8E4B8;
+            --indigo: #292B40;
+            --ink-soft: #43455A;
+            --muted: #5F5F6B;
+            --border: rgba(41, 43, 64, 0.14);
+            --radius: 22px;
+            --focus: #465C9E;
+            --font-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+            --font-display: Georgia, "Times New Roman", serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.65;
+            background: var(--bg);
+            color: var(--indigo);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img,
+        svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font: inherit;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
+        }
+
+        main:focus {
+            outline: none;
+        }
+
+        /* ===================== ССЫЛКА «К СОДЕРЖАНИЮ» ===================== */
+
+        .skip-link {
+            position: fixed;
+            top: -100px;
+            left: 16px;
+            z-index: 300;
+            padding: 12px 20px;
+            border-radius: 0 0 12px 12px;
+            background: var(--indigo);
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 600;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* ===================== ТИПОГРАФИКА ===================== */
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blue-ink);
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 25px;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 4.6vw, 56px);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: -1px;
+        }
+
+        .section-description {
+            max-width: 620px;
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        /* ===================== КНОПКИ ===================== */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 54px;
+            padding: 0 28px;
+            border: 1px solid var(--indigo);
+            border-radius: 50px;
+            background: var(--indigo);
+            color: var(--white);
+            font-size: 15px;
+            font-weight: 600;
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--blue-deep);
+            border-color: var(--blue-deep);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--indigo);
+        }
+
+        .btn-secondary:hover {
+            background: var(--indigo);
+            border-color: var(--indigo);
+            color: var(--white);
+        }
+
+        .arrow {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* ===================== ШАПКА ===================== */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(245, 241, 234, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 23px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--blue-deep);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            display: inline-block;
+            padding: 6px 0;
+            font-size: 14px;
+            white-space: nowrap;
+            color: var(--ink-soft);
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue-ink);
+        }
+
+        .nav-button {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: transparent;
+            color: var(--indigo);
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        /* ===================== ГЛАВНЫЙ ЭКРАН ===================== */
+
+        .hero {
+            min-height: 640px;
+            display: flex;
+            align-items: center;
+            padding: 72px 0 88px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 56px;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 28px;
+            padding: 8px 15px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        .hero-label span {
+            flex-shrink: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #91A66A;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(50px, 6.6vw, 84px);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -3px;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--blue-deep);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            margin: 26px 0 12px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .hero-description {
+            max-width: 480px;
+            margin-bottom: 32px;
+            color: var(--muted);
+            font-size: 17px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-art {
+            width: 100%;
+            max-width: 520px;
+            justify-self: end;
+            padding: 22px;
+            border-radius: 28px;
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--bg) 55%, var(--pistachio) 100%);
+        }
+
+        .hero-art svg {
+            width: 100%;
+            height: auto;
+        }
+
+        /* ===================== О ПРОЕКТЕ ===================== */
+
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 64px;
+        }
+
+        .about-facts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .fact-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 26px 22px;
+            border-radius: 20px;
+        }
+
+        .fact-card h3 {
+            font-family: var(--font-display);
+            font-size: 21px;
+            font-weight: 400;
+        }
+
+        .fact-card p {
+            font-size: 15px;
+            color: var(--ink-soft);
+        }
+
+        .fact-1 {
+            background: var(--lavender);
+        }
+
+        .fact-2 {
+            background: var(--pistachio);
+        }
+
+        .fact-3 {
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+
+        .fact-4 {
+            background: var(--indigo);
+            color: var(--white);
+        }
+
+        .fact-4 p {
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .about-content p {
+            max-width: 640px;
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .about-note {
+            margin-top: 26px;
+            padding: 20px 24px;
+            border-left: 3px solid var(--blue);
+            background: var(--bg);
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-style: italic;
+            color: var(--indigo);
+        }
+
+        /* ===================== НАПРАВЛЕНИЯ ===================== */
+
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-top: 46px;
+        }
+
+        .direction-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 300px;
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            color: var(--indigo);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .direction-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 34px rgba(41, 43, 64, 0.12);
+        }
+
+        .direction-card:nth-child(1) {
+            background: var(--lavender);
+        }
+
+        .direction-card:nth-child(2) {
+            background: var(--pistachio);
+        }
+
+        .direction-card:nth-child(3) {
+            background: #D5DFF3;
+        }
+
+        .direction-card:nth-child(4) {
+            background: #E8DAD0;
+        }
+
+        .card-number {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .card-icon {
+            width: 52px;
+            height: 52px;
+            margin: 22px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(41, 43, 64, 0.32);
+            border-radius: 50%;
+            font-size: 24px;
+        }
+
+        .direction-card h3 {
+            margin-bottom: 8px;
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .direction-card p {
+            font-size: 15px;
+            color: var(--ink-soft);
+        }
+
+        .card-tags {
+            margin-top: auto;
+            padding-top: 18px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        /* ===================== МИНИ-ТЕСТЫ ===================== */
+
+        .quiz-section {
+            background: var(--bg-soft);
+        }
+
+        .quiz-shell {
+            margin-top: 44px;
+            padding: 34px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+        }
+
+        .quiz-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .quiz-tab {
+            min-height: 44px;
+            padding: 0 18px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            background: transparent;
+            color: var(--ink-soft);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .quiz-tab:hover {
+            border-color: var(--blue-ink);
+            color: var(--blue-ink);
+        }
+
+        .quiz-tab[aria-selected="true"] {
+            background: var(--indigo);
+            border-color: var(--indigo);
+            color: var(--white);
+        }
+
+        .quiz-panel[hidden],
+        .quiz-form[hidden],
+        .quiz-result[hidden],
+        .quiz-error[hidden] {
+            display: none;
+        }
+
+        .quiz-intro {
+            max-width: 640px;
+            margin-bottom: 24px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .quiz-question {
+            margin: 0 0 22px;
+            padding: 0;
+            border: 0;
+        }
+
+        .quiz-question legend {
+            margin-bottom: 10px;
+            padding: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            position: relative;
+        }
+
+        .quiz-option input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .quiz-option span {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 92px;
+            min-height: 44px;
+            padding: 0 18px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--ink-soft);
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .quiz-option span:hover {
+            border-color: var(--blue-ink);
+        }
+
+        .quiz-option input:checked + span {
+            background: var(--lavender);
+            border-color: var(--lavender);
+            color: var(--indigo);
+            font-weight: 600;
+        }
+
+        .quiz-option input:focus-visible + span {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
+        }
+
+        .quiz-error {
+            margin-bottom: 14px;
+            color: #8A2C2C;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .quiz-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .quiz-submit {
+            min-height: 48px;
+            padding: 0 24px;
+            font-size: 14px;
+        }
+
+        .quiz-note {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .quiz-result {
+            padding-top: 26px;
+            border-top: 1px solid var(--border);
+        }
+
+        .quiz-score {
+            margin-bottom: 8px;
+            color: var(--blue-ink);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .quiz-result h3 {
+            max-width: 640px;
+            margin-bottom: 10px;
+            font-family: var(--font-display);
+            font-size: clamp(24px, 3vw, 32px);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .quiz-result-text {
+            max-width: 640px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .quiz-result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .quiz-link {
+            padding-bottom: 2px;
+            border-bottom: 1px solid currentColor;
+            color: var(--blue-ink);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .quiz-restart {
+            padding: 6px 0;
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 14px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* ===================== НАЙДИ СВОЁ НАПРАВЛЕНИЕ ===================== */
+
+        .find-section {
+            background: var(--white);
+        }
+
+        .find-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .find-heading .section-description {
+            max-width: 360px;
+            margin-bottom: 4px;
+        }
+
+        .find-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 44px;
+        }
+
+        .wish-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 32px 30px;
+            border-radius: var(--radius);
+        }
+
+        .wish-card h3 {
+            padding-right: 36px;
+            font-family: var(--font-display);
+            font-size: 26px;
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        .wish-card p {
+            font-size: 15px;
+            color: var(--ink-soft);
+        }
+
+        .wish-icon {
+            position: absolute;
+            top: 24px;
+            right: 26px;
+            font-size: 26px;
+            line-height: 1;
+            color: var(--blue-ink);
+        }
+
+        .wish-start {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(41, 43, 64, 0.28);
+            font-size: 15px;
+            color: var(--ink-soft);
+        }
+
+        .wish-start strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--indigo);
+        }
+
+        .wish-1 {
+            background: var(--lavender);
+        }
+
+        .wish-2 {
+            background: var(--pistachio);
+        }
+
+        .wish-3 {
+            background: var(--indigo);
+            color: var(--white);
+        }
+
+        .wish-3 p {
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .wish-3 .wish-icon {
+            color: var(--lavender);
+        }
+
+        .wish-3 .wish-start {
+            border-top-color: rgba(255, 255, 255, 0.4);
+            color: rgba(255, 255, 255, 0.84);
+        }
+
+        .wish-3 .wish-start strong {
+            color: var(--lavender);
+        }
+
+        .wish-4 {
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+
+        /* ===================== ТВОЯ ТРАЕКТОРИЯ ===================== */
+
+        .trajectory {
+            background: var(--indigo);
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .trajectory .eyebrow {
+            color: var(--lavender);
+        }
+
+        .trajectory .section-description {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .trajectory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-top: 70px;
+        }
+
+        .step {
+            position: relative;
+            padding: 24px 22px 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.32);
+        }
+
+        .step::before {
+            content: "";
+            position: absolute;
+            top: -7px;
+            left: 20px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--step-color);
+        }
+
+        .step:not(:last-child)::after {
+            content: "→";
+            position: absolute;
+            top: -18px;
+            right: 5px;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .step:nth-child(1) {
+            --step-color: var(--lavender);
+        }
+
+        .step:nth-child(2) {
+            --step-color: var(--blue);
+        }
+
+        .step:nth-child(3) {
+            --step-color: var(--pistachio);
+        }
+
+        .step:nth-child(4) {
+            --step-color: #E8DAD0;
+        }
+
+        .step-number {
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.62);
+        }
+
+        .step h3 {
+            margin-top: 20px;
+            font-family: var(--font-display);
+            font-size: 29px;
+            font-weight: 400;
+            color: var(--step-color);
+        }
+
+        .step p {
+            max-width: 230px;
+            margin-top: 12px;
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .trajectory-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            margin-top: 62px;
+            padding: 24px 28px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+        }
+
+        .trajectory-bottom p {
+            font-family: var(--font-display);
+            font-size: 19px;
+        }
+
+        .trajectory-bottom span {
+            color: var(--pistachio);
+        }
+
+        .trajectory-bottom a {
+            flex-shrink: 0;
+            color: var(--lavender);
+            font-size: 14px;
+        }
+
+        /* ===================== ВДОХНОВЕНИЕ ===================== */
+
+        .inspiration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 64px;
+        }
+
+        .inspiration-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 390px;
+            padding: 35px;
+            border-radius: var(--radius);
+            background: var(--lavender);
+            overflow: hidden;
+        }
+
+        .quote {
+            position: relative;
+            z-index: 2;
+            max-width: 330px;
+            font-family: var(--font-display);
+            font-size: clamp(28px, 3.5vw, 42px);
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .quote em {
+            color: var(--blue-ink);
+        }
+
+        .decor {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(41, 43, 64, 0.25);
+            border-radius: 50%;
+        }
+
+        .decor::before,
+        .decor::after {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--pistachio);
+        }
+
+        .decor::before {
+            top: 15px;
+            left: 35px;
+        }
+
+        .decor::after {
+            right: 5px;
+            bottom: 30px;
+            background: var(--blue);
+        }
+
+        .tips-list {
+            margin-top: 28px;
+        }
+
+        .tip {
+            display: flex;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tip:first-child {
+            padding-top: 0;
+        }
+
+        .tip-number {
+            flex-shrink: 0;
+            font-family: var(--font-display);
+            font-size: 23px;
+            line-height: 1.3;
+            color: var(--blue-ink);
+        }
+
+        .tip h3 {
+            margin-bottom: 4px;
+            font-size: 16px;
+        }
+
+        .tip p {
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        /* ===================== ФИНАЛЬНЫЙ БЛОК ===================== */
+
+        .final-section {
+            padding: 92px 0;
+            background: var(--pistachio);
+            text-align: center;
+        }
+
+        .final-section .eyebrow {
+            justify-content: center;
+            color: var(--indigo);
+        }
+
+        .final-section h2 {
+            max-width: 780px;
+            margin: 0 auto 22px;
+            font-family: var(--font-display);
+            font-size: clamp(36px, 5.6vw, 62px);
+            font-weight: 400;
+            line-height: 1.12;
+            letter-spacing: -1.2px;
+        }
+
+        .final-section p {
+            max-width: 560px;
+            margin: 0 auto 30px;
+            color: var(--ink-soft);
+            font-size: 17px;
+        }
+
+        /* ===================== ПОДВАЛ ===================== */
+
+        .footer {
+            padding: 44px 0 26px;
+            background: var(--indigo);
+            color: var(--white);
+        }
+
+        .footer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding-bottom: 34px;
+        }
+
+        .footer .logo span {
+            color: var(--lavender);
+        }
+
+        .footer-description {
+            margin-top: 8px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .footer-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .footer-nav a {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.2s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--lavender);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+
+        .trajectory :focus-visible,
+        .footer :focus-visible {
+            outline-color: var(--lavender);
+        }
+
+        /* ===================== ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ ===================== */
+
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .js .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ===================== АДАПТИВНОСТЬ ===================== */
+
+        @media (max-width: 1024px) {
+
+            .hero-grid {
+                gap: 36px;
+            }
+
+            .hero-art {
+                padding: 18px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .about-content {
+                order: 1;
+            }
+
+            .about-facts {
+                order: 2;
+            }
+
+            .inspiration-grid {
+                gap: 44px;
+            }
+
+            .directions-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 960px) {
+
+            .nav-button {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 6px 24px 18px;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 18px 26px rgba(41, 43, 64, 0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 13px 0;
+                font-size: 15px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links li:last-child a {
+                border-bottom: none;
+            }
+
+            .hero {
+                min-height: 0;
+                padding: 56px 0 64px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+
+            .hero h1 {
+                font-size: clamp(48px, 10vw, 72px);
+                letter-spacing: -2.5px;
+            }
+
+            .hero-art {
+                justify-self: center;
+                max-width: 480px;
+                padding: 18px;
+            }
+
+            .about-grid,
+            .inspiration-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .about-content {
+                order: 1;
+            }
+
+            .about-facts {
+                order: 2;
+            }
+
+            .directions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .trajectory-grid {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 42px;
+            }
+
+            .step:nth-child(2)::after {
+                display: none;
+            }
+
+            .find-heading {
+                display: block;
+            }
+
+            .find-heading .section-description {
+                margin-top: 14px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: min(100% - 32px, 520px);
+            }
+
+            .section {
+                padding: 64px 0;
+            }
+
+            .navbar {
+                min-height: 68px;
+            }
+
+            .hero {
+                padding: 44px 0 52px;
+            }
+
+            .hero h1 {
+                font-size: clamp(44px, 13vw, 60px);
+                letter-spacing: -2px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-art {
+                padding: 14px;
+                border-radius: 22px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .about-facts,
+            .directions-grid,
+            .find-grid,
+            .trajectory-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .direction-card {
+                min-height: 0;
+            }
+
+            .wish-card {
+                padding: 26px 22px;
+            }
+
+            .wish-card h3 {
+                font-size: 23px;
+            }
+
+            .trajectory-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .step:not(:last-child)::after {
+                display: none;
+            }
+
+            .step p {
+                max-width: none;
+            }
+
+            .quiz-shell {
+                padding: 22px 18px;
+                border-radius: 22px;
+            }
+
+            .quiz-tab {
+                padding: 0 14px;
+                font-size: 13px;
+            }
+
+            .quiz-option span {
+                min-width: 78px;
+                padding: 0 14px;
+            }
+
+            .quiz-actions {
+                align-items: flex-start;
+            }
+
+            .quiz-note {
+                width: 100%;
+            }
+
+            .final-section {
+                padding: 72px 0;
+            }
+
+            .footer-top,
+            .footer-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .footer-nav {
+                gap: 14px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+    <!-- НАВИГАЦИЯ -->
+
+    <header class="header">
+        <nav class="navbar container" aria-label="Основная навигация">
+
+            <a href="#home" class="logo">
+                своя<span>.</span>траектория
+            </a>
+
+            <button
+                class="nav-button"
+                id="menuButton"
+                type="button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+                aria-controls="navLinks">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">О проекте</a></li>
+                <li><a href="#directions">Направления</a></li>
+                <li><a href="#quiz">Мини-тесты</a></li>
+                <li><a href="#find">Найти себя</a></li>
+                <li><a href="#trajectory">Твоя траектория</a></li>
+                <li><a href="#inspiration">Вдохновение</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <main id="main" tabindex="-1">
+
+        <!-- 1. ГЛАВНЫЙ ЭКРАН -->
+
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="hero-label">
+                        <span aria-hidden="true"></span>
+                        Пространство для новых возможностей
+                    </div>
+
+                    <h1>
+                        Своя
+                        <span>траектория.</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Твой путь начинается с интереса
+                    </p>
+
+                    <p class="hero-description">
+                        У каждого человека есть собственный путь развития.
+                        Он начинается не с грандиозных целей, а с простого
+                        интереса к чему-то новому. Этот проект — карта,
+                        которая поможет тебе заметить свои интересы
+                        и сделать первый шаг.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#directions" class="btn">
+                            Найти своё направление
+                            <span class="arrow" aria-hidden="true">↗</span>
+                        </a>
+
+                        <a href="#about" class="btn btn-secondary">
+                            Узнать больше
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="hero-art">
+                    <!-- Абстрактная иллюстрация: разветвляющаяся траектория движения вверх -->
+                    <svg viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="gradPath" x1="0" y1="1" x2="1" y2="0">
+                                <stop offset="0" stop-color="#748BCB"/>
+                                <stop offset="1" stop-color="#C9B8E8"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- точки-ориентиры -->
+                        <circle cx="40" cy="300" r="46" fill="#D8E4B8" opacity="0.9"/>
+                        <circle cx="370" cy="60" r="70" fill="#C9B8E8" opacity="0.55"/>
+                        <circle cx="330" cy="220" r="26" fill="#748BCB" opacity="0.35"/>
+
+                        <!-- основная траектория -->
+                        <path d="M30 310 C 110 310, 130 260, 150 210 S 200 140, 250 130 S 330 120, 380 60"
+                            fill="none" stroke="url(#gradPath)" stroke-width="10" stroke-linecap="round"/>
+
+                        <!-- боковые ветви -->
+                        <path d="M150 210 C 190 250, 260 260, 330 220" fill="none" stroke="#292B40" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+                        <path d="M250 130 C 230 90, 200 70, 160 60" fill="none" stroke="#292B40" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+
+                        <!-- ступени роста -->
+                        <rect x="52" y="262" width="46" height="10" rx="5" fill="#292B40" opacity="0.85"/>
+                        <rect x="84" y="234" width="46" height="10" rx="5" fill="#292B40" opacity="0.6"/>
+                        <rect x="116" y="206" width="46" height="10" rx="5" fill="#292B40" opacity="0.4"/>
+
+                        <!-- вершина -->
+                        <circle cx="380" cy="60" r="14" fill="#292B40"/>
+                        <circle cx="380" cy="60" r="22" fill="none" stroke="#292B40" stroke-width="3" stroke-dasharray="4 6"/>
+                    </svg>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 2. О ПРОЕКТЕ -->
+
+        <section class="section about" id="about">
+            <div class="container about-grid">
+
+                <div class="about-facts reveal">
+                    <article class="fact-card fact-1">
+                        <h3>Свой темп</h3>
+                        <p>
+                            Нет правильной скорости роста. Важно продолжать
+                            двигаться — хоть по шагу, но каждый день.
+                        </p>
+                    </article>
+
+                    <article class="fact-card fact-2">
+                        <h3>Своё направление</h3>
+                        <p>
+                            Твои интересы не обязаны совпадать с чужими.
+                            Твоя траектория уникальна — и это её главная ценность.
+                        </p>
+                    </article>
+
+                    <article class="fact-card fact-3">
+                        <h3>С чего-то малого</h3>
+                        <p>
+                            Большой путь всегда начинается с маленького шага:
+                            книги, курса, разговора или первой попытки.
+                        </p>
+                    </article>
+
+                    <article class="fact-card fact-4">
+                        <h3>Без страха ошибок</h3>
+                        <p>
+                            Ошибка — не поражение, а информация.
+                            Она подсказывает, где искать дальше.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="about-content reveal">
+
+                    <div class="eyebrow">О проекте</div>
+
+                    <h2 class="section-title">
+                        Развитие — не соревнование
+                    </h2>
+
+                    <p>
+                        Саморазвитие — это не гонка и не сравнение себя
+                        с другими. Это возможность постепенно открывать
+                        новые интересы, способности и возможности —
+                        в своём темпе и в своём направлении.
+                    </p>
+
+                    <p>
+                        Здесь нет правильной последовательности или
+                        единого темпа. Ты сам выбираешь, чему учиться
+                        и куда двигаться.
+                    </p>
+
+                    <blockquote class="about-note">
+                        «Кто-то идёт быстро, кто-то медленно,
+                        а кто-то сворачивает с протоптанной дороги —
+                        и это тоже путь».
+                    </blockquote>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 3. НАПРАВЛЕНИЯ РАЗВИТИЯ -->
+
+        <section class="section" id="directions">
+            <div class="container">
+
+                <div class="eyebrow">Направления развития</div>
+
+                <h2 class="section-title">
+                    Четыре стороны роста
+                </h2>
+
+                <p class="section-description">
+                    Не обязательно выбирать что-то одно — направления
+                    переплетаются и дополняют друг друга. Начни с того,
+                    что откликается больше всего.
+                </p>
+
+                <div class="directions-grid reveal">
+
+                    <a class="direction-card" href="#quiz" data-quiz-tab="intellect">
+                        <span class="card-number">01 / Мышление</span>
+                        <span class="card-icon" aria-hidden="true">◈</span>
+                        <h3>Интеллект</h3>
+                        <p>
+                            Критическое мышление, психология и расширение
+                            кругозора. Учись задавать вопросы и видеть больше.
+                        </p>
+                        <span class="card-tags">Мышление · Психология · Кругозор</span>
+                        <span class="visually-hidden">Пройти мини-тест по направлению</span>
+                    </a>
+
+                    <a class="direction-card" href="#quiz" data-quiz-tab="creativity">
+                        <span class="card-number">02 / Творчество</span>
+                        <span class="card-icon" aria-hidden="true">✳</span>
+                        <h3>Творчество</h3>
+                        <p>
+                            Дизайн, фотография, искусство и писательство.
+                            Найди способ выражать себя — через образ,
+                            кадр или слово.
+                        </p>
+                        <span class="card-tags">Дизайн · Фото · Текст</span>
+                        <span class="visually-hidden">Пройти мини-тест по направлению</span>
+                    </a>
+
+                    <a class="direction-card" href="#quiz" data-quiz-tab="communication">
+                        <span class="card-number">03 / Общение</span>
+                        <span class="card-icon" aria-hidden="true">⌘</span>
+                        <h3>Коммуникация</h3>
+                        <p>
+                            Публичные выступления, взаимодействие с людьми
+                            и командная работа. Умение говорить и слушать
+                            открывает двери.
+                        </p>
+                        <span class="card-tags">Выступления · Команда</span>
+                        <span class="visually-hidden">Пройти мини-тест по направлению</span>
+                    </a>
+
+                    <a class="direction-card" href="#quiz" data-quiz-tab="skills">
+                        <span class="card-number">04 / Навыки</span>
+                        <span class="card-icon" aria-hidden="true">↗</span>
+                        <h3>Новые навыки</h3>
+                        <p>
+                            Изучение языков, цифровые инструменты и
+                            современные технологии. Мир меняется —
+                            оставайся в потоке.
+                        </p>
+                        <span class="card-tags">Языки · IT · Технологии</span>
+                        <span class="visually-hidden">Пройти мини-тест по направлению</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 4. МИНИ-ТЕСТЫ ПО НАПРАВЛЕНИЯМ -->
+
+        <section class="section quiz-section" id="quiz">
+            <div class="container">
+
+                <div class="eyebrow">Мини-тесты</div>
+
+                <h2 class="section-title">
+                    Проверь, что тебе ближе
+                </h2>
+
+                <p class="section-description">
+                    Три вопроса по каждому направлению. Без регистрации
+                    и правильных ответов — только твой интерес
+                    и следующий шаг.
+                </p>
+
+                <div class="quiz-shell">
+
+                    <div class="quiz-tabs" role="tablist" aria-label="Мини-тесты по направлениям">
+                        <button
+                            class="quiz-tab"
+                            id="quiz-tab-intellect"
+                            type="button"
+                            role="tab"
+                            aria-selected="true"
+                            aria-controls="quiz-panel-intellect"
+                            tabindex="0">
+                            Интеллект
+                        </button>
+
+                        <button
+                            class="quiz-tab"
+                            id="quiz-tab-creativity"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="quiz-panel-creativity"
+                            tabindex="-1">
+                            Творчество
+                        </button>
+
+                        <button
+                            class="quiz-tab"
+                            id="quiz-tab-communication"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="quiz-panel-communication"
+                            tabindex="-1">
+                            Коммуникация
+                        </button>
+
+                        <button
+                            class="quiz-tab"
+                            id="quiz-tab-skills"
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            aria-controls="quiz-panel-skills"
+                            tabindex="-1">
+                            Новые навыки
+                        </button>
+                    </div>
+
+                    <!-- Интеллект -->
+
+                    <div
+                        class="quiz-panel"
+                        id="quiz-panel-intellect"
+                        role="tabpanel"
+                        aria-labelledby="quiz-tab-intellect">
+
+                        <p class="quiz-intro">
+                            Ответь на три утверждения — и узнай,
+                            насколько тебе близко это направление.
+                        </p>
+
+                        <form class="quiz-form" data-direction="intellect" data-wish="#wish-self" novalidate>
+
+                            <fieldset class="quiz-question">
+                                <legend>1. Мне нравится разбираться, почему всё устроено именно так.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="intellect-q1" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="intellect-q1" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="intellect-q1" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="quiz-question">
+                                <legend>2. Я замечаю противоречия в аргументах и люблю проверять факты.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="intellect-q2" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="intellect-q2" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="intellect-q2" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="quiz-question">
+                                <legend>3. Мне интересно читать о психологии, науке или устройстве общества.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="intellect-q3" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="intellect-q3" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="intellect-q3" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <p class="quiz-error" role="alert" hidden>
+                                Ответь на все три вопроса, чтобы увидеть результат.
+                            </p>
+
+                            <div class="quiz-actions">
+                                <button type="submit" class="btn quiz-submit">Показать результат</button>
+                                <span class="quiz-note">Без правильных ответов — только твой интерес.</span>
+                            </div>
+
+                        </form>
+
+                        <div class="quiz-result" tabindex="-1" aria-live="polite" hidden>
+                            <p class="quiz-score"></p>
+                            <h3 class="quiz-result-title"></h3>
+                            <p class="quiz-result-text"></p>
+                            <div class="quiz-result-actions">
+                                <a class="quiz-link" href="#wish-self">
+                                    Перейти к первому шагу <span aria-hidden="true">↗</span>
+                                </a>
+                                <button type="button" class="quiz-restart">Пройти заново</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Творчество -->
+
+                    <div
+                        class="quiz-panel"
+                        id="quiz-panel-creativity"
+                        role="tabpanel"
+                        aria-labelledby="quiz-tab-creativity"
+                        hidden>
+
+                        <p class="quiz-intro">
+                            Ответь на три утверждения — и узнай,
+                            насколько тебе близко это направление.
+                        </p>
+
+                        <form class="quiz-form" data-direction="creativity" data-wish="#wish-create" novalidate>
+
+                            <fieldset class="quiz-question">
+                                <legend>1. Мне нравится придумывать новое, а не повторять готовое.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="creativity-q1" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="creativity-q1" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="creativity-q1" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="quiz-question">
+                                <legend>2. Я замечаю красивое и необычное в повседневных вещах.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="creativity-q2" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="creativity-q2" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="creativity-q2" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="quiz-question">
+                                <legend>3. Мне хочется выражать мысли через образ, текст или кадр.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="creativity-q3" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="creativity-q3" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="creativity-q3" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <p class="quiz-error" role="alert" hidden>
+                                Ответь на все три вопроса, чтобы увидеть результат.
+                            </p>
+
+                            <div class="quiz-actions">
+                                <button type="submit" class="btn quiz-submit">Показать результат</button>
+                                <span class="quiz-note">Без правильных ответов — только твой интерес.</span>
+                            </div>
+
+                        </form>
+
+                        <div class="quiz-result" tabindex="-1" aria-live="polite" hidden>
+                            <p class="quiz-score"></p>
+                            <h3 class="quiz-result-title"></h3>
+                            <p class="quiz-result-text"></p>
+                            <div class="quiz-result-actions">
+                                <a class="quiz-link" href="#wish-create">
+                                    Перейти к первому шагу <span aria-hidden="true">↗</span>
+                                </a>
+                                <button type="button" class="quiz-restart">Пройти заново</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Коммуникация -->
+
+                    <div
+                        class="quiz-panel"
+                        id="quiz-panel-communication"
+                        role="tabpanel"
+                        aria-labelledby="quiz-tab-communication"
+                        hidden>
+
+                        <p class="quiz-intro">
+                            Ответь на три утверждения — и узнай,
+                            насколько тебе близко это направление.
+                        </p>
+
+                        <form class="quiz-form" data-direction="communication" data-wish="#wish-communicate" novalidate>
+
+                            <fieldset class="quiz-question">
+                                <legend>1. Мне легко начать разговор с незнакомым человеком.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="communication-q1" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="communication-q1" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="communication-q1" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="quiz-question">
+                                <legend>2. Мне нравится объяснять идеи и обсуждать их с другими.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="communication-q2" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="communication-q2" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="communication-q2" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="quiz-question">
+                                <legend>3. Я чувствую себя уверенно, когда говорю перед небольшой группой.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="communication-q3" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="communication-q3" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="communication-q3" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <p class="quiz-error" role="alert" hidden>
+                                Ответь на все три вопроса, чтобы увидеть результат.
+                            </p>
+
+                            <div class="quiz-actions">
+                                <button type="submit" class="btn quiz-submit">Показать результат</button>
+                                <span class="quiz-note">Без правильных ответов — только твой интерес.</span>
+                            </div>
+
+                        </form>
+
+                        <div class="quiz-result" tabindex="-1" aria-live="polite" hidden>
+                            <p class="quiz-score"></p>
+                            <h3 class="quiz-result-title"></h3>
+                            <p class="quiz-result-text"></p>
+                            <div class="quiz-result-actions">
+                                <a class="quiz-link" href="#wish-communicate">
+                                    Перейти к первому шагу <span aria-hidden="true">↗</span>
+                                </a>
+                                <button type="button" class="quiz-restart">Пройти заново</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Новые навыки -->
+
+                    <div
+                        class="quiz-panel"
+                        id="quiz-panel-skills"
+                        role="tabpanel"
+                        aria-labelledby="quiz-tab-skills"
+                        hidden>
+
+                        <p class="quiz-intro">
+                            Ответь на три утверждения — и узнай,
+                            насколько тебе близко это направление.
+                        </p>
+
+                        <form class="quiz-form" data-direction="skills" data-wish="#wish-new" novalidate>
+
+                            <fieldset class="quiz-question">
+                                <legend>1. Мне интересно пробовать незнакомые инструменты и технологии.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="skills-q1" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="skills-q1" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="skills-q1" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="quiz-question">
+                                <legend>2. Я быстро увлекаюсь новым и готов разбираться самостоятельно.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="skills-q2" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="skills-q2" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="skills-q2" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="quiz-question">
+                                <legend>3. Мне нравится учиться через практику, а не только по теории.</legend>
+                                <div class="quiz-options">
+                                    <label class="quiz-option">
+                                        <input type="radio" name="skills-q3" value="2">
+                                        <span>Да</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="skills-q3" value="1">
+                                        <span>Иногда</span>
+                                    </label>
+                                    <label class="quiz-option">
+                                        <input type="radio" name="skills-q3" value="0">
+                                        <span>Нет</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <p class="quiz-error" role="alert" hidden>
+                                Ответь на все три вопроса, чтобы увидеть результат.
+                            </p>
+
+                            <div class="quiz-actions">
+                                <button type="submit" class="btn quiz-submit">Показать результат</button>
+                                <span class="quiz-note">Без правильных ответов — только твой интерес.</span>
+                            </div>
+
+                        </form>
+
+                        <div class="quiz-result" tabindex="-1" aria-live="polite" hidden>
+                            <p class="quiz-score"></p>
+                            <h3 class="quiz-result-title"></h3>
+                            <p class="quiz-result-text"></p>
+                            <div class="quiz-result-actions">
+                                <a class="quiz-link" href="#wish-new">
+                                    Перейти к первому шагу <span aria-hidden="true">↗</span>
+                                </a>
+                                <button type="button" class="quiz-restart">Пройти заново</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 5. НАЙДИ СВОЁ НАПРАВЛЕНИЕ -->
+
+        <section class="section find-section" id="find">
+            <div class="container">
+
+                <div class="find-heading">
+
+                    <div>
+                        <div class="eyebrow">Начни с себя</div>
+
+                        <h2 class="section-title">
+                            Найди своё направление
+                        </h2>
+                    </div>
+
+                    <p class="section-description">
+                        Выбери желание, которое ближе всего к твоему
+                        состоянию сейчас, — и попробуй первый шаг уже сегодня.
+                    </p>
+
+                </div>
+
+                <div class="find-grid reveal">
+
+                    <article class="wish-card wish-1" id="wish-self">
+                        <span class="wish-icon" aria-hidden="true">✧</span>
+
+                        <h3>Хочу лучше понимать себя</h3>
+
+                        <p>
+                            Самопознание — основа любой траектории.
+                            Чем яснее ты видишь свои ценности,
+                            тем легче выбирать.
+                        </p>
+
+                        <p class="wish-start">
+                            <strong>Первый шаг</strong>
+                            Вечером записывай 3–5 строк о том, что сегодня
+                            принесло энергию, а что забрало её. Через месяц
+                            ты заметишь закономерности.
+                        </p>
+                    </article>
+
+                    <article class="wish-card wish-2" id="wish-create">
+                        <span class="wish-icon" aria-hidden="true">✳</span>
+
+                        <h3>Хочу научиться творить</h3>
+
+                        <p>
+                            Творчество доступно каждому — навык растёт
+                            из регулярной практики, а не из врождённого таланта.
+                        </p>
+
+                        <p class="wish-start">
+                            <strong>Первый шаг</strong>
+                            Возьми телефон и сними пять кадров одной сцены
+                            с разных ракурсов. Или опиши словами сегодняшний
+                            день так, будто это начало рассказа.
+                        </p>
+                    </article>
+
+                    <article class="wish-card wish-3" id="wish-communicate">
+                        <span class="wish-icon" aria-hidden="true">⌘</span>
+
+                        <h3>Хочу свободнее общаться</h3>
+
+                        <p>
+                            Уверенность в общении приходит с практикой
+                            в безопасной среде — там, где ошибиться не страшно.
+                        </p>
+
+                        <p class="wish-start">
+                            <strong>Первый шаг</strong>
+                            Запиши себя на диктофон: расскажи о любимом
+                            занятии за две минуты. Послушай запись, отметь
+                            сильные стороны — и повтори завтра.
+                        </p>
+                    </article>
+
+                    <article class="wish-card wish-4" id="wish-new">
+                        <span class="wish-icon" aria-hidden="true">↗</span>
+
+                        <h3>Хочу освоить что-то новое</h3>
+
+                        <p>
+                            Новый навык — это инвестиция, которая всегда
+                            окупается: даже если направление в итоге
+                            не «твоё», ты узнал это сам.
+                        </p>
+
+                        <p class="wish-start">
+                            <strong>Первый шаг</strong>
+                            Найди бесплатный вводный курс по теме, которая
+                            давно тебя интересует, и пройди только первый
+                            урок. Цель — не закончить, а попробовать.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 6. ТВОЯ ТРАЕКТОРИЯ -->
+
+        <section class="section trajectory" id="trajectory">
+            <div class="container">
+
+                <div class="eyebrow">Твой личный маршрут</div>
+
+                <h2 class="section-title">
+                    Твоя траектория
+                </h2>
+
+                <p class="section-description">
+                    Любое развитие проходит через одни и те же повороты.
+                    Понимание этого пути помогает не сбиться с маршрута.
+                </p>
+
+                <div class="trajectory-grid reveal">
+
+                    <article class="step">
+                        <div class="step-number">01 / 04</div>
+                        <h3>Интерес</h3>
+                        <p>
+                            Всё начинается с любопытства. Замечай, что
+                            затягивает тебя и о чём хочется узнать больше.
+                        </p>
+                    </article>
+
+                    <article class="step">
+                        <div class="step-number">02 / 04</div>
+                        <h3>Цель</h3>
+                        <p>
+                            Преврати интерес в ориентир: конкретный,
+                            но не жёсткий. Цель можно корректировать
+                            по ходу пути.
+                        </p>
+                    </article>
+
+                    <article class="step">
+                        <div class="step-number">03 / 04</div>
+                        <h3>Действие</h3>
+                        <p>
+                            Регулярные маленькие шаги работают лучше
+                            редких рывков. Двадцать минут в день — уже система.
+                        </p>
+                    </article>
+
+                    <article class="step">
+                        <div class="step-number">04 / 04</div>
+                        <h3>Результат</h3>
+                        <p>
+                            Оглядывайся назад и отмечай пройденное.
+                            Каждый результат становится стартовой точкой
+                            нового интереса.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="trajectory-bottom">
+                    <p>
+                        Не сравнивай свой путь с чужим.
+                        <span>Твоя скорость — правильная.</span>
+                    </p>
+
+                    <a href="#inspiration">
+                        Продолжить путь <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 7. ВДОХНОВЕНИЕ -->
+
+        <section class="section" id="inspiration">
+            <div class="container inspiration-grid">
+
+                <div class="inspiration-visual">
+                    <div class="decor" aria-hidden="true"></div>
+
+                    <div class="quote">
+                        Маленькие шаги
+                        <em>каждый день</em>
+                        создают большие перемены.
+                    </div>
+                </div>
+
+                <div class="inspiration-content reveal">
+
+                    <div class="eyebrow">Немного вдохновения</div>
+
+                    <h2 class="section-title">
+                        Маленькие правила большого пути
+                    </h2>
+
+                    <p class="section-description">
+                        Развитие — это не подвиг, а привычка.
+                        Четыре простых правила помогут держать курс
+                        без напряжения и выгорания.
+                    </p>
+
+                    <div class="tips-list">
+
+                        <div class="tip">
+                            <div class="tip-number">01</div>
+                            <div>
+                                <h3>15 минут в день</h3>
+                                <p>
+                                    Уделяй обучению хотя бы четверть часа
+                                    ежедневно — стабильность важнее длительности.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="tip">
+                            <div class="tip-number">02</div>
+                            <div>
+                                <h3>Пробуй разное</h3>
+                                <p>
+                                    Периодически заходи на незнакомую
+                                    территорию: новое направление может
+                                    открыть неожиданную дорогу.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="tip">
+                            <div class="tip-number">03</div>
+                            <div>
+                                <h3>Не бойся ошибок</h3>
+                                <p>
+                                    Ошибка — это не тупик, а развилка.
+                                    Каждая из них уточняет твою траекторию.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="tip">
+                            <div class="tip-number">04</div>
+                            <div>
+                                <h3>Замечай достижения</h3>
+                                <p>
+                                    Фиксируй даже небольшие победы —
+                                    из них складывается уверенность идти дальше.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 8. ЗАКЛЮЧИТЕЛЬНЫЙ БЛОК -->
+
+        <section class="final-section" id="start">
+            <div class="container reveal">
+
+                <div class="eyebrow">Всё начинается с тебя</div>
+
+                <h2>
+                    У каждого свой путь.
+                    Главное — сделать первый шаг.
+                </h2>
+
+                <p>
+                    Не жди идеального момента и идеального плана.
+                    Выбери направление, которое откликается,
+                    — и начни с малого.
+                </p>
+
+                <a href="#find" class="btn">
+                    Начать свой путь
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПОДВАЛ САЙТА -->
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-top">
+
+                <div>
+                    <a href="#home" class="logo">
+                        своя<span>.</span>траектория
+                    </a>
+
+                    <p class="footer-description">
+                        Пространство для идей, роста и новых возможностей.
+                    </p>
+                </div>
+
+                <nav class="footer-nav" aria-label="Навигация в подвале">
+                    <a href="#home">Главная</a>
+                    <a href="#about">О проекте</a>
+                    <a href="#directions">Направления</a>
+                    <a href="#quiz">Мини-тесты</a>
+                    <a href="#find">Найти себя</a>
+                    <a href="#inspiration">Вдохновение</a>
+                </nav>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Своя траектория</span>
+                <span>Развивайся. Исследуй. Создавай.</span>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script>
+        (function () {
+            const menuButton = document.getElementById("menuButton");
+            const navLinks = document.getElementById("navLinks");
+            const header = document.querySelector(".header");
+
+            if (!menuButton || !navLinks || !header) {
+                return;
+            }
+
+            function isOpen() {
+                return navLinks.classList.contains("active");
+            }
+
+            function setMenu(open) {
+                navLinks.classList.toggle("active", open);
+                menuButton.setAttribute("aria-expanded", String(open));
+                menuButton.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+                menuButton.textContent = open ? "✕" : "☰";
+            }
+
+            function closeMenu() {
+                setMenu(false);
+            }
+
+            menuButton.addEventListener("click", function () {
+                setMenu(!isOpen());
+            });
+
+            navLinks.addEventListener("click", function (event) {
+                if (event.target.closest("a")) {
+                    closeMenu();
+                }
+            });
+
+            document.addEventListener("click", function (event) {
+                if (isOpen() && !header.contains(event.target)) {
+                    closeMenu();
+                }
+            });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && isOpen()) {
+                    closeMenu();
+                    menuButton.focus();
+                }
+            });
+
+            window.addEventListener("resize", function () {
+                if (window.innerWidth > 960) {
+                    closeMenu();
+                }
+            });
+        })();
+
+        (function () {
+            const items = document.querySelectorAll(".reveal");
+
+            if (!items.length) {
+                return;
+            }
+
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            if (reducedMotion || !("IntersectionObserver" in window)) {
+                items.forEach(function (item) {
+                    item.classList.add("is-visible");
+                });
+                return;
+            }
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: "0px 0px -40px 0px"
+            });
+
+            items.forEach(function (item) {
+                observer.observe(item);
+            });
+
+            // Страховка: контент не должен остаться скрытым
+            window.setTimeout(function () {
+                items.forEach(function (item) {
+                    item.classList.add("is-visible");
+                });
+            }, 2500);
+        })();
+
+        (function () {
+            const tabs = Array.from(document.querySelectorAll(".quiz-tab"));
+            const panels = tabs.map(function (tab) {
+                return document.getElementById(tab.getAttribute("aria-controls"));
+            });
+
+            if (!tabs.length || panels.some(function (panel) { return !panel; })) {
+                return;
+            }
+
+            function activateTab(index, focusTab) {
+                tabs.forEach(function (tab, i) {
+                    const selected = i === index;
+                    tab.setAttribute("aria-selected", String(selected));
+                    tab.tabIndex = selected ? 0 : -1;
+                    panels[i].hidden = !selected;
+                });
+
+                if (focusTab) {
+                    tabs[index].focus();
+                }
+            }
+
+            tabs.forEach(function (tab, index) {
+                tab.addEventListener("click", function () {
+                    activateTab(index, false);
+                });
+
+                tab.addEventListener("keydown", function (event) {
+                    let next = null;
+
+                    if (event.key === "ArrowRight") {
+                        next = (index + 1) % tabs.length;
+                    } else if (event.key === "ArrowLeft") {
+                        next = (index - 1 + tabs.length) % tabs.length;
+                    } else if (event.key === "Home") {
+                        next = 0;
+                    } else if (event.key === "End") {
+                        next = tabs.length - 1;
+                    }
+
+                    if (next !== null) {
+                        event.preventDefault();
+                        activateTab(next, true);
+                    }
+                });
+            });
+
+            activateTab(0, false);
+
+            document.querySelectorAll("[data-quiz-tab]").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    const target = link.getAttribute("data-quiz-tab");
+                    const index = tabs.findIndex(function (tab) {
+                        return tab.id === "quiz-tab-" + target;
+                    });
+
+                    if (index >= 0) {
+                        activateTab(index, false);
+                    }
+                });
+            });
+
+            const RESULTS = {
+                intellect: {
+                    high: {
+                        title: "Аналитическое мышление — твоя сильная сторона",
+                        text: "Тебе близко разбираться в причинах, проверять факты и находить связи. Начни с небольшой практики: выбери одну тему и разбери её по нескольким источникам."
+                    },
+                    mid: {
+                        title: "Интерес есть — его стоит проверить",
+                        text: "Тебе нравится понимать, как всё устроено, но пока это скорее любопытство, чем привычка. Попробуй короткий курс или статью с разбором — без обязательства доходить до конца."
+                    },
+                    low: {
+                        title: "Пока не твоё — и это нормально",
+                        text: "Аналитика требует времени и спокойствия. Если захочется попробовать, начни с одной небольшой темы, которая действительно цепляет."
+                    }
+                },
+                creativity: {
+                    high: {
+                        title: "Творческое мышление включается легко",
+                        text: "Тебе важно выражать себя и замечать необычное. Начни с практики без оценки: пять кадров, короткий текст или набросок — важен сам процесс."
+                    },
+                    mid: {
+                        title: "Творческий импульс уже есть",
+                        text: "Тебе близко создавать новое, но нужен безопасный старт. Попробуй формат, где нет «правильного» результата: коллаж, заметка или серия фотографий."
+                    },
+                    low: {
+                        title: "Творчество пока не откликается",
+                        text: "Это не приговор: творчество — навык, который растёт из практики. Начни с наблюдения и одного маленького эксперимента без ожиданий."
+                    }
+                },
+                communication: {
+                    high: {
+                        title: "Контакт с людьми даётся легко",
+                        text: "Ты быстро включаешься в разговор и умеешь объяснять. Развивай это через выступления, обсуждения и небольшие публичные форматы."
+                    },
+                    mid: {
+                        title: "Общение — зона роста",
+                        text: "Тебе интересны люди, но уверенности пока не хватает. Начни с безопасной практики: короткая запись себя или разговор в знакомой компании."
+                    },
+                    low: {
+                        title: "Пока комфортнее в тишине",
+                        text: "Это нормально. Начни с малого: одна реплика в обсуждении или короткий рассказ о том, что тебе нравится."
+                    }
+                },
+                skills: {
+                    high: {
+                        title: "Новое — твой источник энергии",
+                        text: "Ты быстро загораешься и готов разбираться сам. Главное — доводить один маленький эксперимент до конца, прежде чем браться за следующий."
+                    },
+                    mid: {
+                        title: "Интерес к новому есть",
+                        text: "Тебе нравится пробовать, но нужен понятный первый шаг. Выбери один инструмент или язык и позанимайся 15 минут — без цели стать экспертом."
+                    },
+                    low: {
+                        title: "Новые навыки пока не в приоритете",
+                        text: "Это нормально: всему своё время. Если захочется, начни с бесплатного вводного урока без обязательств."
+                    }
+                }
+            };
+
+            document.querySelectorAll(".quiz-form").forEach(function (form) {
+                const panel = form.closest(".quiz-panel");
+                const result = panel.querySelector(".quiz-result");
+                const error = panel.querySelector(".quiz-error");
+                const scoreLabel = result.querySelector(".quiz-score");
+                const title = result.querySelector(".quiz-result-title");
+                const text = result.querySelector(".quiz-result-text");
+                const link = result.querySelector(".quiz-link");
+                const restart = result.querySelector(".quiz-restart");
+                const questions = form.querySelectorAll(".quiz-question");
+
+                form.addEventListener("submit", function (event) {
+                    event.preventDefault();
+
+                    const checked = form.querySelectorAll("input[type='radio']:checked");
+
+                    if (checked.length < questions.length) {
+                        error.hidden = false;
+                        return;
+                    }
+
+                    error.hidden = true;
+
+                    let score = 0;
+                    checked.forEach(function (input) {
+                        score += Number(input.value);
+                    });
+
+                    const level = score >= 5 ? "high" : score >= 3 ? "mid" : "low";
+                    const direction = form.getAttribute("data-direction");
+                    const data = RESULTS[direction][level];
+
+                    scoreLabel.textContent = "Твой результат: " + score + " из 6";
+                    title.textContent = data.title;
+                    text.textContent = data.text;
+                    link.setAttribute("href", form.getAttribute("data-wish"));
+
+                    form.hidden = true;
+                    result.hidden = false;
+                    result.focus();
+                });
+
+                restart.addEventListener("click", function () {
+                    form.reset();
+                    error.hidden = true;
+                    result.hidden = true;
+                    form.hidden = false;
+
+                    const firstInput = form.querySelector("input[type='radio']");
+                    if (firstInput) {
+                        firstInput.focus();
+                    }
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
