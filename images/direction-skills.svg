@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="skillsTitle">
+    <title id="skillsTitle">Новые навыки — рост и движение вперёд</title>
+
+    <rect width="400" height="300" fill="#E4EAF6"/>
+    <circle cx="340" cy="244" r="86" fill="#D5DFF3"/>
+    <circle cx="62" cy="54" r="62" fill="#C9B8E8" opacity="0.6"/>
+
+    <g>
+        <rect x="66" y="196" width="42" height="52" rx="10" fill="#C9B8E8"/>
+        <rect x="122" y="164" width="42" height="84" rx="10" fill="#748BCB"/>
+        <rect x="178" y="128" width="42" height="120" rx="10" fill="#292B40"/>
+        <rect x="234" y="92" width="42" height="156" rx="10" fill="#91A66A"/>
+    </g>
+
+    <path d="M76 176 C 150 150, 210 112, 292 60"
+        fill="none" stroke="#292B40" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+
+    <g>
+        <path d="M292 60 l-4 26 26 -12 z" fill="#292B40"/>
+        <circle cx="292" cy="60" r="8" fill="#292B40"/>
+    </g>
+
+    <g fill="none" stroke="#292B40" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">
+        <path d="M44 262 h312"/>
+    </g>
+</svg>

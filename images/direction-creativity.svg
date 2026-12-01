@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="creativityTitle">
+    <title id="creativityTitle">Творчество — образ, цвет и линия</title>
+
+    <rect width="400" height="300" fill="#EAF0D8"/>
+    <circle cx="72" cy="66" r="88" fill="#D8E4B8"/>
+    <circle cx="342" cy="252" r="78" fill="#C9B8E8" opacity="0.8"/>
+
+    <path d="M60 236 C 120 210, 118 130, 186 124 S 300 118, 344 62"
+        fill="none" stroke="#748BCB" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+
+    <path d="M78 258 C 138 236, 150 176, 206 166"
+        fill="none" stroke="#292B40" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+
+    <g fill="#292B40">
+        <path d="M272 86 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8 z"/>
+    </g>
+
+    <g fill="#FFFFFF" opacity="0.9">
+        <circle cx="126" cy="92" r="10"/>
+        <circle cx="160" cy="62" r="6"/>
+    </g>
+
+    <g fill="none" stroke="#292B40" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">
+        <path d="M296 196 q18 -18 36 0"/>
+        <path d="M296 214 q18 18 36 0"/>
+    </g>
+
+    <circle cx="238" cy="236" r="14" fill="none" stroke="#292B40" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 6"/>
+</svg>

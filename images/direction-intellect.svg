@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="intellectTitle">
+    <title id="intellectTitle">Интеллект — сеть идей и знаний</title>
+
+    <rect width="400" height="300" fill="#EDE7F8"/>
+    <circle cx="332" cy="58" r="92" fill="#C9B8E8" opacity="0.7"/>
+    <circle cx="58" cy="262" r="82" fill="#D8E4B8" opacity="0.85"/>
+
+    <g stroke="#292B40" stroke-opacity="0.32" stroke-width="2" fill="none">
+        <circle cx="200" cy="150" r="88"/>
+        <circle cx="200" cy="150" r="58"/>
+    </g>
+
+    <g stroke="#748BCB" stroke-width="3" stroke-linecap="round">
+        <path d="M200 150 L286 150"/>
+        <path d="M200 150 L200 64"/>
+        <path d="M200 150 L130 200"/>
+    </g>
+
+    <g fill="#292B40">
+        <circle cx="200" cy="150" r="11"/>
+    </g>
+    <g fill="#748BCB">
+        <circle cx="286" cy="150" r="9"/>
+        <circle cx="200" cy="64" r="9"/>
+    </g>
+    <g fill="#91A66A">
+        <circle cx="130" cy="200" r="9"/>
+    </g>
+
+    <g fill="none" stroke="#292B40" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round">
+        <path d="M44 92 h46"/>
+        <path d="M44 112 h74"/>
+        <path d="M44 132 h34"/>
+    </g>
+
+    <circle cx="330" cy="228" r="18" fill="none" stroke="#292B40" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 6"/>
+    <circle cx="330" cy="228" r="6" fill="#292B40" opacity="0.6"/>
+</svg>
