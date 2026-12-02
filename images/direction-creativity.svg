@@ -1,29 +1,110 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="creativityTitle">
-    <title id="creativityTitle">Творчество — образ, цвет и линия</title>
+    <title id="creativityTitle">Творчество — яркий мазок, брызги цвета и звёзды</title>
 
-    <rect width="400" height="300" fill="#EAF0D8"/>
-    <circle cx="72" cy="66" r="88" fill="#D8E4B8"/>
-    <circle cx="342" cy="252" r="78" fill="#C9B8E8" opacity="0.8"/>
+    <defs>
+        <linearGradient id="creativityBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#B79CF0"/>
+            <stop offset="0.45" stop-color="#F3A7C8"/>
+            <stop offset="1" stop-color="#C6E27A"/>
+        </linearGradient>
 
-    <path d="M60 236 C 120 210, 118 130, 186 124 S 300 118, 344 62"
-        fill="none" stroke="#748BCB" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+        <linearGradient id="creativityStroke" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#465C9E"/>
+            <stop offset="0.55" stop-color="#5C72B4"/>
+            <stop offset="1" stop-color="#292B40"/>
+        </linearGradient>
 
-    <path d="M78 258 C 138 236, 150 176, 206 166"
-        fill="none" stroke="#292B40" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <linearGradient id="creativityStar" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFF3C4"/>
+            <stop offset="1" stop-color="#FFB347"/>
+        </linearGradient>
 
-    <g fill="#292B40">
-        <path d="M272 86 l8 22 22 8 -22 8 -8 22 -8 -22 -22 -8 22 -8 z"/>
+        <radialGradient id="creativitySplash" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#FF7A59" stop-opacity="0.95"/>
+            <stop offset="1" stop-color="#FF7A59" stop-opacity="0"/>
+        </radialGradient>
+
+        <filter id="creativitySoft" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="6"/>
+        </filter>
+    </defs>
+
+    <rect width="400" height="300" fill="url(#creativityBg)"/>
+
+    <circle cx="330" cy="54" r="96" fill="#FFF3C4" opacity="0.35"/>
+    <circle cx="58" cy="252" r="92" fill="#FFD166" opacity="0.35"/>
+
+    <g fill="#FFFFFF" opacity="0.22">
+        <circle cx="42" cy="42" r="6"/>
+        <circle cx="74" cy="42" r="6"/>
+        <circle cx="106" cy="42" r="6"/>
+        <circle cx="42" cy="74" r="6"/>
+        <circle cx="74" cy="74" r="6"/>
+        <circle cx="106" cy="74" r="6"/>
+        <circle cx="42" cy="106" r="6"/>
+        <circle cx="74" cy="106" r="6"/>
     </g>
 
-    <g fill="#FFFFFF" opacity="0.9">
-        <circle cx="126" cy="92" r="10"/>
-        <circle cx="160" cy="62" r="6"/>
+    <path d="M52 250
+             C 96 232, 112 176, 158 158
+             C 204 140, 214 92, 268 78
+             C 306 68, 332 52, 360 36"
+          fill="none" stroke="#292B40" stroke-opacity="0.18" stroke-width="46" stroke-linecap="round"/>
+
+    <path d="M52 250
+             C 96 232, 112 176, 158 158
+             C 204 140, 214 92, 268 78
+             C 306 68, 332 52, 360 36"
+          fill="none" stroke="url(#creativityStroke)" stroke-width="26" stroke-linecap="round"/>
+
+    <path d="M52 250
+             C 96 232, 112 176, 158 158
+             C 204 140, 214 92, 268 78
+             C 306 68, 332 52, 360 36"
+          fill="none" stroke="#8FB4FF" stroke-opacity="0.75" stroke-width="6" stroke-linecap="round"
+          stroke-dasharray="1 16"/>
+
+    <g filter="url(#creativitySoft)">
+        <circle cx="318" cy="214" r="34" fill="url(#creativitySplash)"/>
     </g>
 
-    <g fill="none" stroke="#292B40" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">
-        <path d="M296 196 q18 -18 36 0"/>
-        <path d="M296 214 q18 18 36 0"/>
+    <g fill="#FF7A59">
+        <circle cx="318" cy="214" r="17"/>
+        <circle cx="348" cy="238" r="6"/>
+        <circle cx="296" cy="242" r="4.5"/>
+        <circle cx="342" cy="186" r="4"/>
+        <circle cx="286" cy="192" r="3"/>
     </g>
 
-    <circle cx="238" cy="236" r="14" fill="none" stroke="#292B40" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 6"/>
+    <g fill="#4ECDC4">
+        <circle cx="112" cy="98" r="13"/>
+        <circle cx="138" cy="78" r="6"/>
+        <circle cx="90" cy="76" r="4.5"/>
+    </g>
+
+    <g fill="#FFD166">
+        <circle cx="196" cy="242" r="12"/>
+        <circle cx="222" cy="258" r="5"/>
+        <circle cx="174" cy="262" r="4"/>
+    </g>
+
+    <g>
+        <path d="M266 132 l10 26 26 10 -26 10 -10 26 -10 -26 -26 -10 26 -10 z" fill="url(#creativityStar)"/>
+        <path d="M266 152 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" fill="#FFF3C4" opacity="0.85"/>
+    </g>
+
+    <g stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round">
+        <path d="M206 58 l4 12"/>
+        <path d="M196 68 l14 -4"/>
+        <path d="M56 166 l4 12"/>
+        <path d="M46 176 l14 -4"/>
+    </g>
+
+    <g fill="#292B40" opacity="0.4">
+        <circle cx="250" cy="272" r="3"/>
+        <circle cx="266" cy="272" r="3"/>
+        <circle cx="282" cy="272" r="3"/>
+    </g>
+
+    <circle cx="92" cy="176" r="16" fill="none" stroke="#292B40" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="4 7"/>
 </svg>

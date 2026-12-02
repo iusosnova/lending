@@ -1,38 +1,128 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="intellectTitle">
-    <title id="intellectTitle">Интеллект — сеть идей и знаний</title>
+    <title id="intellectTitle">Интеллект — светящаяся сеть идей и знаний</title>
 
-    <rect width="400" height="300" fill="#EDE7F8"/>
-    <circle cx="332" cy="58" r="92" fill="#C9B8E8" opacity="0.7"/>
-    <circle cx="58" cy="262" r="82" fill="#D8E4B8" opacity="0.85"/>
+    <defs>
+        <linearGradient id="intellectBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3A2E6E"/>
+            <stop offset="0.55" stop-color="#465C9E"/>
+            <stop offset="1" stop-color="#23263F"/>
+        </linearGradient>
 
-    <g stroke="#292B40" stroke-opacity="0.32" stroke-width="2" fill="none">
-        <circle cx="200" cy="150" r="88"/>
-        <circle cx="200" cy="150" r="58"/>
+        <radialGradient id="intellectGlowLavender" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#C9B8E8" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#C9B8E8" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="intellectGlowMint" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#D8E4B8" stop-opacity="0.85"/>
+            <stop offset="1" stop-color="#D8E4B8" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="intellectGlowBlue" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#8FB4FF" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#8FB4FF" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="intellectBulb" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFF3C4"/>
+            <stop offset="0.6" stop-color="#FFD166"/>
+            <stop offset="1" stop-color="#FF9F5A"/>
+        </linearGradient>
+
+        <linearGradient id="intellectLink" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#C9B8E8"/>
+            <stop offset="1" stop-color="#8FB4FF"/>
+        </linearGradient>
+
+        <filter id="intellectSoftGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="7"/>
+        </filter>
+
+        <filter id="intellectHardGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3"/>
+        </filter>
+    </defs>
+
+    <rect width="400" height="300" fill="url(#intellectBg)"/>
+
+    <circle cx="70" cy="60" r="120" fill="url(#intellectGlowLavender)" opacity="0.55"/>
+    <circle cx="350" cy="250" r="130" fill="url(#intellectGlowMint)" opacity="0.5"/>
+    <circle cx="300" cy="40" r="110" fill="url(#intellectGlowBlue)" opacity="0.6"/>
+
+    <g stroke="#C9B8E8" stroke-opacity="0.18" fill="none">
+        <circle cx="200" cy="150" r="112"/>
+        <circle cx="200" cy="150" r="82"/>
+        <circle cx="200" cy="150" r="52"/>
     </g>
 
-    <g stroke="#748BCB" stroke-width="3" stroke-linecap="round">
-        <path d="M200 150 L286 150"/>
-        <path d="M200 150 L200 64"/>
-        <path d="M200 150 L130 200"/>
+    <g stroke="url(#intellectLink)" stroke-width="2.5" stroke-linecap="round" opacity="0.95">
+        <path d="M200 150 L96 96"/>
+        <path d="M200 150 L312 92"/>
+        <path d="M200 150 L86 214"/>
+        <path d="M200 150 L318 208"/>
+        <path d="M200 150 L200 52"/>
+        <path d="M96 96 L312 92"/>
+        <path d="M86 214 L200 258"/>
+        <path d="M318 208 L200 258"/>
     </g>
 
-    <g fill="#292B40">
-        <circle cx="200" cy="150" r="11"/>
-    </g>
-    <g fill="#748BCB">
-        <circle cx="286" cy="150" r="9"/>
-        <circle cx="200" cy="64" r="9"/>
-    </g>
-    <g fill="#91A66A">
-        <circle cx="130" cy="200" r="9"/>
+    <g filter="url(#intellectHardGlow)" opacity="0.8">
+        <circle cx="96" cy="96" r="7" fill="#C9B8E8"/>
+        <circle cx="312" cy="92" r="7" fill="#8FB4FF"/>
+        <circle cx="86" cy="214" r="7" fill="#D8E4B8"/>
+        <circle cx="318" cy="208" r="7" fill="#FFD166"/>
+        <circle cx="200" cy="52" r="7" fill="#FF9F5A"/>
+        <circle cx="200" cy="258" r="7" fill="#C9B8E8"/>
     </g>
 
-    <g fill="none" stroke="#292B40" stroke-opacity="0.5" stroke-width="3" stroke-linecap="round">
-        <path d="M44 92 h46"/>
-        <path d="M44 112 h74"/>
-        <path d="M44 132 h34"/>
+    <g fill="#F5F1EA">
+        <circle cx="96" cy="96" r="4"/>
+        <circle cx="312" cy="92" r="4"/>
+        <circle cx="86" cy="214" r="4"/>
+        <circle cx="318" cy="208" r="4"/>
+        <circle cx="200" cy="52" r="4"/>
+        <circle cx="200" cy="258" r="4"/>
     </g>
 
-    <circle cx="330" cy="228" r="18" fill="none" stroke="#292B40" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4 6"/>
-    <circle cx="330" cy="228" r="6" fill="#292B40" opacity="0.6"/>
+    <g filter="url(#intellectSoftGlow)" opacity="0.75">
+        <circle cx="200" cy="142" r="52" fill="#FFD166"/>
+    </g>
+
+    <g>
+        <path d="M200 104
+                 C 174 104, 158 124, 158 146
+                 C 158 164, 168 176, 178 186
+                 C 184 192, 186 198, 186 204
+                 L 214 204
+                 C 214 198, 216 192, 222 186
+                 C 232 176, 242 164, 242 146
+                 C 242 124, 226 104, 200 104 Z"
+              fill="url(#intellectBulb)" stroke="#FFF3C4" stroke-width="2"/>
+
+        <rect x="186" y="208" width="28" height="8" rx="4" fill="#F5F1EA"/>
+        <rect x="189" y="220" width="22" height="7" rx="3.5" fill="#C9B8E8"/>
+        <rect x="193" y="231" width="14" height="6" rx="3" fill="#8FB4FF"/>
+
+        <path d="M200 150 C 200 138, 196 128, 188 122" fill="none" stroke="#FFF3C4" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+    </g>
+
+    <g stroke="#FFE9A8" stroke-width="3" stroke-linecap="round">
+        <path d="M200 84 v-12"/>
+        <path d="M148 104 l-9 -9"/>
+        <path d="M252 104 l9 -9"/>
+        <path d="M138 146 h-13"/>
+        <path d="M262 146 h13"/>
+    </g>
+
+    <g fill="#F5F1EA" opacity="0.9">
+        <circle cx="330" cy="146" r="3"/>
+        <circle cx="60" cy="150" r="3"/>
+        <circle cx="120" cy="42" r="2.5"/>
+        <circle cx="280" cy="262" r="2.5"/>
+    </g>
+
+    <g fill="none" stroke="#D8E4B8" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round">
+        <path d="M36 262 h44"/>
+        <path d="M36 276 h26"/>
+    </g>
 </svg>
